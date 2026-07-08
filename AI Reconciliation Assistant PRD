@@ -1,0 +1,241 @@
+# AI Reconciliation Assistant PRD
+
+## 1. Product Context
+
+Finance and operations teams often spend significant time manually identifying mismatches across payment transactions, refunds, settlements, gateway statuses, customer records, and internal reports.
+
+This creates delayed closure, customer escalations, manual errors, and poor visibility into why exceptions are happening.
+
+The AI Reconciliation Assistant is designed to reduce investigation effort by helping users identify likely matches, summarize exception reasons, suggest next-best actions, and route risky cases for human review.
+
+---
+
+## 2. Problem Statement
+
+Reconciliation exceptions are difficult to close because data is spread across multiple systems and the reason for mismatch is not always obvious.
+
+Users need to manually check:
+
+* Transaction status
+* Refund status
+* Settlement status
+* Gateway response
+* Customer account record
+* Internal ledger or report
+* Duplicate or failed attempts
+* Exception aging
+* Approval status
+
+This makes the workflow slow, repetitive, and error-prone.
+
+---
+
+## 3. Target Users
+
+| Persona             | Goal                                   | Pain Point                         |
+| ------------------- | -------------------------------------- | ---------------------------------- |
+| Finance Operations  | Close reconciliation exceptions faster | Manual matching takes time         |
+| Customer Support    | Explain payment/refund status clearly  | Context is scattered               |
+| Product/Ops Manager | Monitor exception trends               | No unified view of failure reasons |
+| Admin/Compliance    | Control access and audit actions       | Financial data is sensitive        |
+
+---
+
+## 4. Product Goal
+
+Build an AI-assisted workflow that helps finance and operations teams reduce manual reconciliation effort while keeping sensitive financial decisions under human control.
+
+The v1 goal is not full automation.
+
+The v1 goal is:
+
+> AI assists, recommends, and drafts. Humans review and approve.
+
+---
+
+## 5. MVP Scope
+
+### In Scope
+
+* Import or connect transaction, refund, and settlement data
+* Identify likely transaction matches
+* Summarize mismatch reasons
+* Group exceptions by type
+* Show confidence score
+* Show source-backed explanation
+* Create human review queue
+* Allow manual override
+* Maintain audit log
+* Track exception aging and closure status
+* Dashboard for exception volume and resolution trends
+
+### Out of Scope for V1
+
+* Auto-approving refunds
+* Auto-closing disputes
+* Updating customer balances automatically
+* Overriding payment records
+* Sending customer-facing responses without approval
+* Making compliance decisions without human review
+
+---
+
+## 6. User Journey
+
+### Step 1: Exception Created
+
+A reconciliation mismatch is detected from payment, refund, settlement, or transaction data.
+
+### Step 2: AI Reviews Available Context
+
+The AI assistant checks permitted data sources such as transaction records, refund logs, gateway status, settlement data, and customer/account metadata.
+
+### Step 3: AI Suggests Likely Reason
+
+The system summarizes the likely mismatch reason, such as:
+
+* Refund initiated but not settled
+* Gateway status mismatch
+* Duplicate transaction attempt
+* Settlement pending
+* Amount mismatch
+* Customer record mismatch
+* Manual adjustment required
+
+### Step 4: AI Provides Confidence Score
+
+The assistant assigns a confidence level to the suggestion.
+
+Example:
+
+* High confidence: likely safe to recommend closure
+* Medium confidence: human review required
+* Low confidence: route to manual investigation
+
+### Step 5: Human Reviews
+
+Finance operations reviews the AI suggestion, source evidence, and recommended next action.
+
+### Step 6: Action Taken
+
+The user can approve, reject, edit, escalate, or manually override the suggestion.
+
+### Step 7: Audit Log Updated
+
+The system records what AI suggested, what evidence was used, who approved the action, and what final action was taken.
+
+---
+
+## 7. AI Behavior
+
+| AI Capability                   | V1 Behavior |
+| ------------------------------- | ----------- |
+| Summarize mismatch              | Allowed     |
+| Recommend likely match          | Allowed     |
+| Draft internal note             | Allowed     |
+| Suggest next action             | Allowed     |
+| Approve refund                  | Not allowed |
+| Override record                 | Not allowed |
+| Close dispute automatically     | Not allowed |
+| Send customer response directly | Not allowed |
+
+---
+
+## 8. Confidence-Based Workflow
+
+| Confidence Level | Product Behavior                      |
+| ---------------- | ------------------------------------- |
+| 90%+             | Recommend action with source evidence |
+| 70–89%           | Recommend but require review          |
+| Below 70%        | Route to manual investigation         |
+| No reliable data | Do not generate answer; show fallback |
+
+---
+
+## 9. Success Metrics
+
+| Metric                      | Target Direction |
+| --------------------------- | ---------------- |
+| Time to identify mismatch   | Reduce           |
+| Manual effort per exception | Reduce           |
+| Exception aging             | Reduce           |
+| Match suggestion accuracy   | Increase         |
+| Finance override rate       | Track and reduce |
+| Escalation rate             | Reduce           |
+| User adoption               | Increase         |
+| Repeat exception rate       | Reduce           |
+| Audit completeness          | Increase         |
+
+---
+
+## 10. Risks and Mitigations
+
+| Risk                    | Mitigation                           |
+| ----------------------- | ------------------------------------ |
+| Wrong match suggested   | Confidence score + human review      |
+| AI hallucination        | Source-backed responses only         |
+| Sensitive data exposure | Role-based access control            |
+| Poor data quality       | Data validation before AI suggestion |
+| Over-automation         | Assistive AI only in v1              |
+| User mistrust           | Explanation + source visibility      |
+| Compliance risk         | Audit logs and approval history      |
+| Workflow failure        | Fallback to manual review            |
+
+---
+
+## 11. Dashboard Requirements
+
+The dashboard should show:
+
+* Total exceptions
+* Exceptions by type
+* Aging buckets
+* AI recommendation accuracy
+* Human override rate
+* Escalated cases
+* Closure time
+* High-risk exceptions
+* Low-confidence cases
+* Repeat mismatch patterns
+
+---
+
+## 12. Rollout Plan
+
+### Phase 1: Internal Testing
+
+Use sample transaction and refund data to test summaries, match suggestions, and confidence behavior.
+
+### Phase 2: Limited Pilot
+
+Launch with a small finance operations group and restrict AI to suggestions only.
+
+### Phase 3: Workflow Expansion
+
+Add more exception types and improve recommendation quality using feedback.
+
+### Phase 4: Controlled Automation
+
+Allow limited automation only for low-risk, high-confidence, reversible actions.
+
+---
+
+## 13. Product Decision
+
+The AI Reconciliation Assistant should not be positioned as a fully autonomous finance agent in v1.
+
+It should be positioned as:
+
+> An intelligence layer that reduces investigation effort while keeping financial decisions auditable and human-controlled.
+
+---
+
+## 14. Final Takeaway
+
+The strongest AI products in fintech may not look like chatbots.
+
+They may quietly sit inside complex workflows and reduce effort, errors, escalations, and resolution time.
+
+For reconciliation, the right v1 is not full automation.
+
+The right v1 is assistive AI with confidence, source evidence, review, and auditability.
