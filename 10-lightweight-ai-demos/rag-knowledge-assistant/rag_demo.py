@@ -12,7 +12,6 @@ Purpose:
 
 from typing import List, Dict
 
-
 KNOWLEDGE_BASE: List[Dict[str, str]] = [
     {
         "title": "Refund Status Rules",

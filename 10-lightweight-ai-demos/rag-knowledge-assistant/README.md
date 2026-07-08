@@ -12,15 +12,15 @@ The goal is not to build a production-grade AI system. The goal is to demonstrat
 
 In B2B SaaS, fintech, payments, fleet operations, and enterprise platforms, users often need answers from scattered internal knowledge sources such as:
 
-- PRDs
-- SOPs
-- Payment workflow documents
-- Refund rules
-- Reconciliation notes
-- Customer support playbooks
-- Fleet operations guides
-- Dashboard definitions
-- Integration documentation
+* PRDs
+* SOPs
+* Payment workflow documents
+* Refund rules
+* Reconciliation notes
+* Customer support playbooks
+* Fleet operations guides
+* Dashboard definitions
+* Integration documentation
 
 A normal chatbot may answer from general knowledge and hallucinate.
 
@@ -40,7 +40,6 @@ The assistant retrieves relevant knowledge from refund rules, payment gateway st
 
 ## RAG Workflow
 
-```text
 User Question
 ↓
 Retrieve relevant documents
@@ -52,7 +51,6 @@ Generate grounded answer
 Show answer with source context
 ↓
 Route low-confidence answers to human review
-```
 
 ---
 
