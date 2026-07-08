@@ -1,0 +1,133 @@
+# AI Permission Ladder
+
+## Purpose
+
+The AI Permission Ladder is a product framework for deciding how much decision power an AI system should have inside a workflow.
+
+The core idea is simple:
+
+> AI should earn trust before it gets automation power.
+
+In enterprise products, AI should not move from manual work directly to full automation. It should progress through permission levels based on workflow risk, data quality, user trust, confidence, auditability, and business impact.
+
+---
+
+## Why This Matters
+
+Many AI product roadmaps start with the question:
+
+> Can we automate this?
+
+A stronger Product Management question is:
+
+> What level of permission should AI have in this workflow?
+
+This matters because AI can create value, but it can also create risk when it touches money, identity, compliance, customer communication, operational penalties, or business-critical records.
+
+---
+
+## The AI Permission Ladder
+
+| Level   | AI Role           | What AI Does                | Human Role               | Example                               |
+| ------- | ----------------- | --------------------------- | ------------------------ | ------------------------------------- |
+| Level 1 | Explain           | Summarizes what happened    | Reads and interprets     | Summarize why a payment failed        |
+| Level 2 | Recommend         | Suggests next-best action   | Decides whether to act   | Suggest likely reconciliation match   |
+| Level 3 | Draft             | Prepares the action         | Reviews, edits, approves | Draft customer refund explanation     |
+| Level 4 | Act with Approval | Executes after confirmation | Gives final approval     | Process refund after finance approval |
+| Level 5 | Act Automatically | Executes without review     | Monitors exceptions      | Auto-tag low-risk support tickets     |
+
+---
+
+## Product Principle
+
+The higher the risk, the lower the automation level should be in v1.
+
+AI should move up the ladder only when the product has proven:
+
+* Strong data quality
+* High confidence
+* Low error impact
+* Clear source traceability
+* Human override options
+* Monitoring and alerting
+* Audit logs
+* Safe fallback flows
+
+---
+
+## Example: Payment Reconciliation
+
+### AI Can Safely Start With
+
+* Explaining mismatch reasons
+* Summarizing failed payment cases
+* Recommending likely transaction matches
+* Drafting internal notes for finance operations
+* Grouping exceptions by type
+* Highlighting aging exceptions
+
+### AI Should Not Automatically Do In V1
+
+* Approve refunds
+* Override payment records
+* Update customer balances
+* Close disputes
+* Send customer-facing responses without approval
+* Mark reconciliation exceptions as resolved without review
+
+---
+
+## Permission Design Questions
+
+| Question                                               | Why It Matters                    |
+| ------------------------------------------------------ | --------------------------------- |
+| What happens if the AI is wrong?                       | Defines risk level                |
+| Can the user verify the output?                        | Impacts trust and usability       |
+| Is the output source-backed?                           | Reduces hallucination risk        |
+| Does the action affect money, identity, or compliance? | Determines need for human review  |
+| Can the action be reversed?                            | Impacts automation safety         |
+| Do we have audit logs?                                 | Required for enterprise workflows |
+| Is confidence measurable?                              | Needed before automation          |
+| Are fallback flows available?                          | Prevents workflow failure         |
+
+---
+
+## Decision Rule
+
+| Condition                                      | Recommended AI Permission Level |
+| ---------------------------------------------- | ------------------------------- |
+| High risk + low confidence                     | Explain only                    |
+| High risk + medium confidence                  | Recommend with human review     |
+| Medium risk + strong source evidence           | Draft or act with approval      |
+| Low risk + high confidence + reversible action | Automate                        |
+| Poor data quality                              | Do not build AI yet             |
+
+---
+
+## How This Applies To Enterprise AI
+
+In B2B SaaS, fintech, payments, fleet operations, analytics, and enterprise platforms, AI should be treated as a decision layer, not just a feature.
+
+That means the product must define:
+
+* What AI is allowed to see
+* What AI is allowed to suggest
+* What AI is allowed to change
+* What AI must never touch
+* When humans must approve
+* How outputs are evaluated
+* How errors are monitored
+
+---
+
+## Final Takeaway
+
+A strong AI PM does not only ask:
+
+> Can AI do this?
+
+A strong AI PM asks:
+
+> What decision power should AI be allowed to have in this workflow?
+
+AI automation should be earned, not assumed.
