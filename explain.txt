@@ -1,0 +1,95 @@
+AI Product Manager Playbook - Project Explanation
+=================================================
+
+Project purpose
+---------------
+This repository is a public AI Product Management portfolio. It demonstrates
+product thinking across AI-assisted workflows, enterprise SaaS, fintech,
+payments, reconciliation, fleet operations, analytics, integrations, and
+responsible AI. The content focuses on deciding where AI creates real value,
+designing trustworthy workflows, and defining practical safeguards.
+
+Main project contents
+---------------------
+
+1. README.md
+   Introduces Santoshi Pandravada's product management background, career
+   interests, portfolio focus, and the types of product artifacts planned for
+   the repository.
+
+2. AI Feature Readiness Scorecard
+   A framework for deciding whether an AI feature should be built and whether
+   AI should suggest, draft, recommend, automate, or stay out of a workflow.
+   It evaluates:
+
+   - problem fit and expected user value;
+   - data quality, access, freshness, and traceability;
+   - trust, financial, identity, compliance, and legal risks;
+   - impact on the existing user workflow;
+   - the need for human review;
+   - evaluation metrics such as accuracy, override rate, hallucination rate,
+     latency, and cost;
+   - rollout controls such as feature flags, audit logs, confidence scores,
+     source references, fallback flows, and monitoring.
+
+   The scorecard uses payment reconciliation as a recurring example. It argues
+   that AI can identify likely matches, summarize exceptions, and recommend
+   next actions, but should not perform sensitive financial actions without
+   appropriate verification and human approval.
+
+3. 10-lightweight-ai-demos/rag-knowledge-assistant/
+   A small Retrieval-Augmented Generation (RAG) demonstration built from a
+   Product Manager's perspective. It shows how an assistant can retrieve
+   trusted context before answering questions, reducing unsupported responses.
+
+   Key files in the demo:
+
+   - README.md explains the problem, RAG workflow, MVP boundaries, learning
+     goals, and possible future improvements.
+   - rag_demo.py contains a self-contained Python example. It stores a small
+     knowledge base in memory, tokenizes a question, scores documents by shared
+     keywords, retrieves the best match, and generates a source-backed answer.
+     If no relevant source is found, the question is routed to human review.
+   - sample_knowledge_base.md provides mock guidance for refunds, payment
+     failures, reconciliation exceptions, fleet operations, and dashboard
+     metrics.
+   - sample_user_questions.md lists representative questions for payments,
+     refunds, reconciliation, fleet operations, dashboards, and monitoring.
+   - product_notes.md defines target users, MVP requirements, AI risks,
+     mitigations, and a possible V2 roadmap.
+   - evaluation_notes.md defines quality criteria and operational metrics for
+     evaluating a RAG assistant.
+
+How the RAG demo works
+----------------------
+1. A user asks a question.
+2. The program converts the question and each document into simple word sets.
+3. It calculates relevance using the number of overlapping words.
+4. It selects the document with the highest score.
+5. It returns an answer grounded in that document and names the source.
+6. If there is no keyword match, it recommends human review instead of
+   inventing an answer.
+
+The implementation intentionally avoids a live language model, embeddings,
+vector database, authentication, private customer data, and production system
+integrations. This keeps the example easy to understand and makes the product
+logic visible without presenting it as production-ready AI.
+
+Product principles demonstrated
+-------------------------------
+- Start with a real user and business problem rather than adding AI for novelty.
+- Retrieve and show trusted source material before generating an answer.
+- Keep sensitive financial, compliance, and operational decisions reviewable.
+- Measure groundedness, relevance, usefulness, safety, and escalation quality.
+- Provide fallback paths when confidence is low or knowledge is unavailable.
+- Treat permissions, auditability, data freshness, monitoring, and human
+  oversight as core product requirements.
+
+Current maturity and next steps
+-------------------------------
+The repository currently provides portfolio documentation, a reusable AI
+readiness framework, and one lightweight working demo. Suggested future work
+already identified in the project includes embeddings-based retrieval, a vector
+database, citations, role-based access, feedback collection, evaluation
+scoring, analytics, prompt versioning, an admin dashboard, and a human-review
+queue.
